@@ -335,22 +335,25 @@ h2 {
   --timeline-accent: #536dfe;
   --timeline-tint: rgba(83, 109, 254, 0.1);
   --timeline-start: 35px;
-  --timeline-end: 35px;
+  --timeline-length: 0px;
 }
 
 .timeline::after {
   position: absolute;
   top: var(--timeline-start);
-  bottom: var(--timeline-end);
-  left: 50%;
+  left: var(--timeline-x, 50%);
   width: 3px;
+  height: var(--timeline-length, 0px);
+  z-index: 2;
+  pointer-events: none;
   background: linear-gradient(to bottom, #536dfe, #18b6a4 32%, #ffae57 65%, #e36ca0);
   border-radius: 99px;
   content: '';
-  transform: translateX(-50%) scaleY(0);
-  transform-origin: top;
+  transform: translateX(-50%) scaleY(1);
+  transform-origin: top center;
 }
 
+.timeline.timeline-draw-ready::after { transform: translateX(-50%) scaleY(0); }
 .timeline.line-animate::after { animation: timelineRailDraw 1.2s cubic-bezier(.2, .8, .2, 1) both; }
 
 @keyframes timelineRailDraw {
@@ -596,8 +599,7 @@ footer {
   section { width: min(100% - 24px, 650px); margin: 18px auto; border-radius: 18px; }
   #skills ul { grid-template-columns: 1fr; }
 
-  .timeline { margin-top: 28px; }
-  .timeline::after { left: 10px; }
+  .timeline { margin-top: 28px; --timeline-x: 10px; }
   .timeline-item, .timeline-item.right {
     grid-template-columns: 20px minmax(0, 1fr);
     column-gap: 18px;

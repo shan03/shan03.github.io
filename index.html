@@ -282,12 +282,15 @@ function updateExperienceRailLength() {
   const lastDotBounds = dots[dots.length - 1].getBoundingClientRect();
   const firstDotCenter = firstDotBounds.top + firstDotBounds.height / 2;
   const lastDotCenter = lastDotBounds.top + lastDotBounds.height / 2;
+  const firstDotCenterX = firstDotBounds.left + firstDotBounds.width / 2;
 
   experienceTimeline.style.setProperty('--timeline-start', `${firstDotCenter - timelineBounds.top}px`);
-  experienceTimeline.style.setProperty('--timeline-end', `${timelineBounds.bottom - lastDotCenter}px`);
+  experienceTimeline.style.setProperty('--timeline-length', `${Math.max(0, lastDotCenter - firstDotCenter)}px`);
+  experienceTimeline.style.setProperty('--timeline-x', `${firstDotCenterX - timelineBounds.left}px`);
 }
 
 updateExperienceRailLength();
+if (experienceTimeline) experienceTimeline.classList.add('timeline-draw-ready');
 window.addEventListener('load', updateExperienceRailLength);
 window.addEventListener('resize', updateExperienceRailLength);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateExperienceRailLength);
@@ -308,7 +311,7 @@ if (experienceTimeline && 'IntersectionObserver' in window) {
 
   railObserver.observe(experienceTimeline);
 } else if (experienceTimeline) {
-  experienceTimeline.classList.add('line-animate');
+  requestAnimationFrame(() => experienceTimeline.classList.add('line-animate'));
 }
 </script>
 <script type="module" src="modules/main.js"></script>

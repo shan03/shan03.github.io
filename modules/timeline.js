@@ -7,7 +7,6 @@ export function initializeTimeline() {
   timeline.classList.add('timeline-ready');
 
   if (!('IntersectionObserver' in window)) {
-    timeline.classList.add('line-animate');
     timelineItems.forEach(item => item.classList.add('show'));
     return;
   }
@@ -27,18 +26,5 @@ export function initializeTimeline() {
     }
   );
 
-  const lineObserver = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          timeline.classList.add('line-animate');
-          lineObserver.unobserve(timeline);
-        }
-      });
-    },
-    { threshold: 0.05 }
-  );
-
-  lineObserver.observe(timeline);
   timelineItems.forEach(item => observer.observe(item));
 }
