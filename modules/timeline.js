@@ -4,51 +4,41 @@ export function initializeTimeline() {
 
   if (!timeline || timelineItems.length === 0) return;
 
-  let timelineAnimated = false;
+  timeline.classList.add('timeline-ready');
+
+  if (!('IntersectionObserver' in window)) {
+    timeline.classList.add('line-animate');
+    timelineItems.forEach(item => item.classList.add('show'));
+    return;
+  }
 
   const observer = new IntersectionObserver(
     entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          if (timeline && !timelineAnimated) {
-            timeline.classList.add('line-animate');
-            timelineAnimated = true;
-            setTimeout(() => {
-              entry.target.classList.add('show');
-            }, 200);
-          } else {
-            entry.target.classList.add('show');
-          }
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
         }
       });
     },
     {
-      threshold: 0.15,
-      rootMargin: '0px 0px -50px 0px'
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
     }
   );
 
-  const timelineObserver = new IntersectionObserver(
+  const lineObserver = new IntersectionObserver(
     entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting && !timelineAnimated) {
+        if (entry.isIntersecting) {
           timeline.classList.add('line-animate');
-          timelineAnimated = true;
+          lineObserver.unobserve(timeline);
         }
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.05 }
   );
 
-  timelineObserver.observe(timeline);
+  lineObserver.observe(timeline);
   timelineItems.forEach(item => observer.observe(item));
-
-  timelineItems.forEach(item => {
-    item.addEventListener('click', () => {
-      timelineItems.forEach(i => {
-        if (i !== item) i.classList.remove('active');
-      });
-      item.classList.toggle('active');
-    });
-  });
 }

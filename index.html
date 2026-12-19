@@ -58,7 +58,7 @@ Software Projects, IT Professional, Resume, Personal Portfolio Website
 <!-- Navigation Bar -->
 <nav class="navbar">
   <a href="#summary" class="logo">&lt;/Shan&gt;</a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="primaryNavigation">
     <li><a href="#summary"><i class="fa-solid fa-user"></i> About</a></li>
     <li><a href="#skills"><i class="fa-solid fa-laptop-code"></i> Skills</a></li>
     <li><a href="#experience"><i class="fa-solid fa-briefcase"></i> Experience</a></li>
@@ -66,7 +66,7 @@ Software Projects, IT Professional, Resume, Personal Portfolio Website
     <li><a href="#education"><i class="fa-solid fa-graduation-cap"></i> Education</a></li>
     <li><a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
   </ul>
-  <div class="menu-toggle"><i class="fa-solid fa-bars"> </i> </div>
+  <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNavigation"><i class="fa-solid fa-bars"></i></button>
   <!-- Added a wrapper class for aligning the download and dark/light buttons -->
   <div class="right-buttons">
     <a href="Shanmugasundaram_Mariyan.pdf" class="download-btn" id="downloadBtn" aria-label="Download resume">
@@ -80,34 +80,43 @@ Software Projects, IT Professional, Resume, Personal Portfolio Website
 
 <!-- Header -->
 <header id="summary">
-  <h1><i class="fa-solid fa-user-tie"></i> Shanmugasundaram Mariyan</h1>
-  <p>Senior Software Engineer | .NET | Angular | AWS </p>
-  <p class="links">
-    <a href="mailto:tamil4243@gmail.com" aria-label="Send email"><i class="fa-solid fa-envelope"></i> Email</a> |
-    <a href="tel:+918870204044" aria-label="Call phone number"><i class="fa-solid fa-phone"></i> Call</a> |
-    <a href="https://linkedin.com/in/shanmugasundaram-mariyan-46970377" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin"></i> LinkedIn</a> |
-    <a href="https://github.com/shan03" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fa-brands fa-github"></i> GitHub</a>
-  </p>
+  <div class="hero-content">
+    <p class="hero-kicker"><i class="fa-solid fa-circle"></i> Senior Software Engineer</p>
+    <h1>Shanmugasundaram Mariyan</h1>
+    <p class="hero-role">.NET · Angular · AWS</p>
+    <p class="hero-summary">I build reliable web applications and cloud solutions, from polished interfaces to scalable APIs.</p>
+    <p class="links">
+      <a href="mailto:tamil4243@gmail.com" aria-label="Send email"><i class="fa-solid fa-envelope"></i> Email</a>
+      <a href="tel:+918870204044" aria-label="Call phone number"><i class="fa-solid fa-phone"></i> Call</a>
+      <a href="https://linkedin.com/in/shanmugasundaram-mariyan-46970377" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+      <a href="https://github.com/shan03" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fa-brands fa-github"></i> GitHub</a>
+    </p>
+    <a class="hero-resume" href="Shanmugasundaram_Mariyan.pdf"><i class="fa-solid fa-download"></i> Download resume</a>
+  </div>
 </header>
 
   <!-- Skills -->
   <section id="skills">
-    <h2><i class="fa-solid fa-laptop-code"></i> Technical Skills</h2>
+    <h2><span class="section-icon" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></span> Technical Skills</h2>
     <ul>
-      <li><strong>Technologies:</strong> ASP.NET, ASP.NET Core, Web API, MVC, NodeJS, C#, LINQ, Entity Framework, GraphQL</li>
-      <li><strong>Frontend:</strong> JavaScript, jQuery, AngularJS, Angular 16, HTML, CSS, Bootstrap</li>
-      <li><strong>Database:</strong> SQL Server, Oracle, PostgreSQL</li>
-      <li><strong>Cloud:</strong> AWS (Lambda, S3, EC2, SQS, CloudWatch, RDS, Batch)</li>
-      <li><strong>Tools:</strong> Visual Studio, VS Code, GitHub, IIS, SSRS, Copilot</li>
+      <li><strong>Technologies:</strong> ASP.NET Web API, NodeJS, C#, LINQ, Entity Framework, GraphQL</li>
+      <li><strong>Frontend:</strong> JavaScript, jQuery, AngularJS, HTML, CSS, Bootstrap, Angular 16</li>
+      <li><strong>Testing:</strong> Playwright, Gherkin, NUnit</li>
+      <li><strong>Database:</strong> MS SQL Server, Oracle, PostgreSQL</li>
+      <li><strong>IDE:</strong> Visual Studio, VS Code</li>
+      <li><strong>Cloud and containerisation:</strong> AWS (Lambda, S3, EC2, SQS, CloudWatch, RDS, Batch), Kubernetes Jobs, .NET Containerization</li>
+      <li><strong>Automation:</strong> AutoSys Agent, AutoSys Workload Automation</li>
+      <li><strong>Others:</strong> IIS, Windows Service, Socket.io, GitHub, SSRS 2008, GitHub Copilot</li>
     </ul>
   </section>
 
   <!-- Experience -->
   <section id="experience">
-<h2><i class="fa-solid fa-briefcase"></i> Experience</h2>
+<h2><span class="section-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span> Experience</h2>
 <div class="timeline">
 
   <div class="timeline-item left">
+    <span class="timeline-dot" aria-hidden="true"></span>
     <div class="content">
       <div class="experience-header">
         <h3 class="job-title">Senior Software Engineer</h3>
@@ -120,6 +129,7 @@ Software Projects, IT Professional, Resume, Personal Portfolio Website
   </div>
   
   <div class="timeline-item right">
+    <span class="timeline-dot" aria-hidden="true"></span>
     <div class="content">
       <div class="experience-header">
         <h3 class="job-title">Senior Software Engineer</h3>
@@ -132,6 +142,7 @@ Software Projects, IT Professional, Resume, Personal Portfolio Website
   </div>
 
   <div class="timeline-item left">
+    <span class="timeline-dot" aria-hidden="true"></span>
     <div class="content">
       <div class="experience-header">
         <h3 class="job-title">Technology Analyst</h3>
@@ -144,6 +155,7 @@ Software Projects, IT Professional, Resume, Personal Portfolio Website
   </div>
 
   <div class="timeline-item right">
+    <span class="timeline-dot" aria-hidden="true"></span>
     <div class="content">
       <div class="experience-header">
         <h3 class="job-title">Senior Software Developer</h3>
@@ -156,6 +168,7 @@ Software Projects, IT Professional, Resume, Personal Portfolio Website
   </div>
 
   <div class="timeline-item left">
+    <span class="timeline-dot" aria-hidden="true"></span>
     <div class="content">
       <div class="experience-header">
         <h3 class="job-title">Software Developer</h3>
@@ -172,7 +185,7 @@ Software Projects, IT Professional, Resume, Personal Portfolio Website
 
   <!-- Certifications -->
   <section id="certifications">
-    <h2><i class="fa-solid fa-certificate"></i> Certifications</h2>
+    <h2><span class="section-icon" aria-hidden="true"><i class="fa-solid fa-certificate"></i></span> Certifications</h2>
     <ul>
       <li>Microsoft Azure Fundamentals (<a href="https://learn.microsoft.com/en-in/users/shanmugasundarammariyan-0471/transcript/73428s8lj9e9xl2?wt.mc_id=certnurture_eml14_email_wwl&source=docs" target="_blank" rel="noopener noreferrer" aria-label="Azure Fundamentals AZ-900 certificate">AZ-900</a>)</li>
       <li>Microsoft Azure AI Fundamentals (<a href="https://learn.microsoft.com/en-in/users/shanmugasundarammariyan-0471/transcript/73428s8lj9e9xl2?wt.mc_id=certnurture_eml14_email_wwl&source=docs" target="_blank" rel="noopener noreferrer" aria-label="Azure AI Fundamentals AI-900 certificate">AI-900</a>)</li>
@@ -181,7 +194,7 @@ Software Projects, IT Professional, Resume, Personal Portfolio Website
 
   <!-- Education -->
   <section id="education">
-    <h2><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+    <h2><span class="section-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span> Education</h2>
     <ul>
     <li><strong>MCA</strong>, Sri Ramakrishna Engineering College, 2015 – CGPA 7.9</li>
     <li><strong>BCA</strong>, NGP Arts & Science College, 2013 – CGPA 7.0</li>
@@ -190,7 +203,7 @@ Software Projects, IT Professional, Resume, Personal Portfolio Website
 
   <!-- Contact -->
   <section id="contact">
-    <h2><i class="fa-solid fa-envelope"></i> Contact</h2>
+    <h2><span class="section-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span> Contact</h2>
     <p><i class="fa-solid fa-envelope"></i> <a href="mailto:tamil4243@gmail.com" aria-label="Email address">tamil4243@gmail.com</a></p>
     <p><i class="fa-brands fa-linkedin"></i> <a href="https://linkedin.com/in/shanmugasundaram-mariyan-46970377" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">LinkedIn</a></p>
     <p><i class="fa-brands fa-github"></i> <a href="https://github.com/shan03" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">GitHub</a></p>
@@ -203,7 +216,101 @@ Software Projects, IT Professional, Resume, Personal Portfolio Website
   <i class="fa-solid fa-download"></i> <span id="download-count">0</span>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
+<script>
+if (window.location.protocol === 'file:') {
+  window.filePreviewUiInitialized = true;
+  const themeToggle = document.getElementById('darkModeToggle');
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  let savedTheme = null;
+
+  try {
+    savedTheme = localStorage.getItem('theme');
+  } catch {}
+
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.body.classList.toggle('dark-mode', savedTheme === 'dark' || (!savedTheme && prefersDark));
+
+  if (themeToggle) {
+    const updateThemeIcon = () => {
+      themeToggle.innerHTML = document.body.classList.contains('dark-mode')
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
+    };
+
+    updateThemeIcon();
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark-mode');
+      try {
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      } catch {}
+      updateThemeIcon();
+    });
+  }
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+  }
+}
+</script>
+<script>
+const experienceTimeline = document.querySelector('.timeline');
+
+function updateExperienceRailLength() {
+  if (!experienceTimeline) return;
+
+  const dots = experienceTimeline.querySelectorAll('.timeline-dot');
+  if (dots.length === 0) return;
+
+  const timelineBounds = experienceTimeline.getBoundingClientRect();
+  const firstDotBounds = dots[0].getBoundingClientRect();
+  const lastDotBounds = dots[dots.length - 1].getBoundingClientRect();
+  const firstDotCenter = firstDotBounds.top + firstDotBounds.height / 2;
+  const lastDotCenter = lastDotBounds.top + lastDotBounds.height / 2;
+
+  experienceTimeline.style.setProperty('--timeline-start', `${firstDotCenter - timelineBounds.top}px`);
+  experienceTimeline.style.setProperty('--timeline-end', `${timelineBounds.bottom - lastDotCenter}px`);
+}
+
+updateExperienceRailLength();
+window.addEventListener('load', updateExperienceRailLength);
+window.addEventListener('resize', updateExperienceRailLength);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateExperienceRailLength);
+
+if ('ResizeObserver' in window && experienceTimeline) {
+  new ResizeObserver(updateExperienceRailLength).observe(experienceTimeline);
+}
+
+if (experienceTimeline && 'IntersectionObserver' in window) {
+  const railObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        experienceTimeline.classList.add('line-animate');
+        railObserver.unobserve(experienceTimeline);
+      }
+    });
+  }, { threshold: 0.05 });
+
+  railObserver.observe(experienceTimeline);
+} else if (experienceTimeline) {
+  experienceTimeline.classList.add('line-animate');
+}
+</script>
 <script type="module" src="modules/main.js"></script>
 </body>
 </html>

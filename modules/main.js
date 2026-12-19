@@ -13,8 +13,10 @@ function initializeYear() {
 
 function initializeApp() {
   initializeYear();
-  initializeTheme();
-  initializeNavigation();
+  if (!window.filePreviewUiInitialized) {
+    initializeTheme();
+    initializeNavigation();
+  }
   initializeTimeline();
   initializeScroll();
 

@@ -5,13 +5,15 @@ export function initializeNavigation() {
   if (!toggle || !navLinks) return;
 
   toggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
+    const isOpen = navLinks.classList.toggle('active');
+    toggle.setAttribute('aria-expanded', String(isOpen));
   });
 
   const navLinkItems = document.querySelectorAll('.nav-links a');
   navLinkItems.forEach(link => {
     link.addEventListener('click', () => {
       navLinks.classList.remove('active');
+      toggle.setAttribute('aria-expanded', 'false');
     });
   });
 }
